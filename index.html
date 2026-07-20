@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>법적 고지</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f2f4f6; --text: #191f28;
+    --muted: #6b7684; --brand: #43a047; --border: #e5e8eb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181d; --surface: #21242b; --text: #edeff2;
+      --muted: #9aa2ad; --brand: #81c784; --border: #2c3038;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 40px 20px 80px;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+      "Pretendard", "Malgun Gothic", sans-serif;
+    line-height: 1.7; -webkit-text-size-adjust: 100%;
+  }
+  main { max-width: 680px; margin: 0 auto; }
+  h1 { font-size: 28px; margin: 0 0 12px; letter-spacing: -0.02em; }
+  .lead { color: var(--muted); margin: 0 0 32px; }
+  .card {
+    display: block; background: var(--surface); border-radius: 14px;
+    padding: 20px; text-decoration: none; color: inherit; margin-bottom: 12px;
+  }
+  .card strong { display: block; font-size: 17px; margin-bottom: 4px; }
+  .card span { color: var(--muted); font-size: 14px; }
+  a { color: var(--brand); }
+</style>
+</head>
+<body>
+<main>
+  <h1>법적 고지</h1>
+  <p class="lead">앱별 개인정보처리방침과 지원 페이지예요.</p>
+
+  <a class="card" href="./sem/">
+    <strong>셈</strong>
+    <span>연봉 실수령·퇴직금·프리랜서 세금 계산기 · 지원 및 개인정보처리방침</span>
+  </a>
+</main>
+</body>
+</html>
