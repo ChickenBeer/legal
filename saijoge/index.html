@@ -5,83 +5,114 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>사이좋게 지원 및 문의</title>
 <link rel="stylesheet" href="doc.css">
+<script src="theme.js"></script>
+<style>
+  .help h1 { margin-bottom: 8px; }
+  .help .lead { margin: 0; color: var(--muted); }
+
+  /* 질문: 앱의 「자주 묻는 질문」 화면과 같은 카드. 한 번에 하나만 펼친다 */
+  .help h2 { margin: 32px 0 12px; font-size: 15px; font-weight: 600; line-height: 1.5; color: var(--muted); }
+  .card { padding: 0 20px; border-radius: 20px; background: var(--card); interpolate-size: allow-keywords; }
+  details + details { border-top: 1px solid var(--line); }
+  summary { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 16px 0; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 8px; }
+  .help h3 { flex: 1; margin: 0; font-size: 17px; font-weight: 600; line-height: 1.5; }
+  summary svg { flex: none; width: 24px; height: 24px; margin-right: -5px; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: rotate .24s cubic-bezier(.2, 0, 0, 1); }
+  summary:hover svg { stroke: var(--ink); }
+  details[open] svg { rotate: 180deg; }
+  details p { margin: 0; padding: 0 36px 20px 0; color: var(--answer); text-wrap: pretty; }
+  details::details-content { height: 0; overflow: hidden; opacity: 0; transition: height .24s cubic-bezier(.2, 0, 0, 1), opacity .24s, content-visibility .24s allow-discrete; }
+  details[open]::details-content { height: auto; opacity: 1; }
+
+  /* 문의 */
+  .help .ask { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line); }
+  .help .ask h2 { margin: 0 0 4px; font-size: 18px; font-weight: 700; color: var(--ink); }
+  .ask p { margin: 0; color: var(--muted); }
+  .button { display: flex; align-items: center; justify-content: center; min-height: 52px; margin: 20px 0 12px; padding: 0 24px; border-radius: 999px; background: var(--ink); color: var(--paper); font-weight: 700; text-decoration: none; }
+  .button:hover { opacity: .88; }
+  .button:focus-visible { border-radius: 999px; }
+  .ask .address { text-align: center; font-size: 15px; }
+
+  /* 넓은 화면: 왼쪽에 제목과 문의, 오른쪽에 질문 */
+  @media (min-width: 960px) {
+    .help { grid-template-columns: 300px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 80px; }
+    .help .head { grid-column: 1; }
+    .faq { grid-column: 2; grid-row: 1 / span 2; }
+    .faq section:first-child h2 { margin-top: 8px; }
+    .help .ask { grid-column: 1; margin-top: 40px; }
+    .button { display: inline-flex; }
+    .ask .address { text-align: left; }
+  }
+  @media (prefers-reduced-motion: reduce) { summary svg, details::details-content { transition: none; } }
+</style>
 </head>
 <body>
 <header class="top">
   <div>
-    <button class="menu" type="button" popovertarget="menu" aria-label="목차 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <a class="home" href="./" aria-current="page" aria-label="사이좋게 지원 페이지"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M40.7 21.5A30 30 0 0 0 40.7 78.5"/><path d="M59.3 21.5A30 30 0 0 1 59.3 78.5"/></svg><span>사이좋게</span></a>
     <nav class="tabs" aria-label="문서"><a href="terms.html">이용약관</a><a href="privacy.html">개인정보 처리방침</a></nav>
+    <button class="theme" type="button" aria-label="어두운 화면으로 바꾸기"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
   </div>
 </header>
 
-<main class="page">
+<main class="page help">
   <div class="head">
-    <h1>지원 및 문의</h1>
-    <dl class="info">
-      <dt>운영</dt><dd>데일리툴즈&#8288;(대표&nbsp;김학준)</dd>
-      <dt>문의</dt><dd><a href="mailto:saijoge@dailytools.page">saijoge@dailytools.page</a></dd>
-    </dl>
+    <h1>자주 묻는 질문</h1>
+    <p class="lead">궁금한 것을 모았어요</p>
   </div>
 
-  <nav class="toc" id="menu" popover aria-labelledby="toc">
-    <button class="close" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="목차 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <h2 id="toc">목차</h2>
-    <ol>
-      <li><a href="#s1">구독과 결제</a></li>
-      <li><a href="#s2">같이 쓰기와 기록</a></li>
-      <li><a href="#s3">약관과 처리방침</a></li>
-    </ol>
-  </nav>
+  <div class="faq">
+    <section aria-labelledby="g1">
+      <h2 id="g1">구독과 결제</h2>
+      <div class="card">
+        <details name="faq" open>
+          <summary><h3>둘 다 결제해야&nbsp;하나요?</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p>아니요. 한 명만 결제하면 두 사람 모두 프리미엄이 돼요.</p>
+        </details>
+        <details name="faq">
+          <summary><h3>결제하기 전에 써 볼 수&nbsp;있나요?</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p>네. 집안일 10개와 최근 8주 기록까지는 계속 무료로 쓸 수 있어요. 더 필요할 때 결제하면 돼요.</p>
+        </details>
+        <details name="faq">
+          <summary><h3>구독은 어디서&nbsp;해지하나요?</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p>App&nbsp;Store나 Google&nbsp;Play의 구독 관리에서 해지해요. 앱을 지우거나 계정을 삭제해도 구독은 해지되지 않아요.</p>
+        </details>
+        <details name="faq">
+          <summary><h3>구독이 끝나면 기록이&nbsp;지워지나요?</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p>아니요. 무료로 돌아가도 기록은 남아요. 8주가 지난 기록은 가려졌다가 다시 구독하면 바로 보여요.</p>
+        </details>
+      </div>
+    </section>
+    <section aria-labelledby="g2">
+      <h2 id="g2">같이 쓰기와 기록</h2>
+      <div class="card">
+        <details name="faq">
+          <summary><h3>연결을 끊으면 기록은 어떻게&nbsp;되나요?</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p>지난 기록은 남은 사람에게 그대로 있어요. 연결을 끊은 사람은 닉네임과 색만 가지고 혼자 처음부터 시작해요. 내가 결제했다면 남은 사람은 무료로 돌아가요.</p>
+        </details>
+        <details name="faq">
+          <summary><h3>휴대폰을 바꾸면 이어서 쓸 수&nbsp;있나요?</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p>Apple이나 Google 계정을 연결해 두면 새 휴대폰에서도 쓰던 그대로 이어서 써요. Android에서는 Google 계정으로만 이어서 써요. 연결한 계정은 로그인에만 써요.</p>
+        </details>
+        <details name="faq">
+          <summary><h3>날짜는 언제&nbsp;바뀌나요?</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p>밤 12시에 바뀌어요. 자정을 넘겨 끝낸 일은 다음 날 기록에 들어가요.</p>
+        </details>
+        <details name="faq">
+          <summary><h3>집안일을 지우면 끝낸 기록도&nbsp;지워지나요?</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p>아니요. 목록에서만 빠지고 지금까지 끝낸 기록은 주간 리포트에 남아요.</p>
+        </details>
+      </div>
+    </section>
+  </div>
 
-  <article class="doc">
-    <p><strong>둘이 나눈 집안일이 한눈에 보여요.</strong></p>
-    <p>끝낸 집안일을 누르면 상대에게 바로 보이고, 일요일엔 한 주를 같이 돌아봐요.</p>
-    <p>궁금한 점은 <a href="mailto:saijoge@dailytools.page">saijoge@dailytools.page</a>로 보내 주세요. 확인하는 대로 답변드릴게요.</p>
-
-  <section id="s1">
-    <h2>구독과 결제</h2>
-    <h3>둘 다 결제해야 하나요?</h3>
-    <p>아니요. 한 명만 결제하면 두 사람 모두 프리미엄이 돼요.</p>
-    <h3>결제하기 전에 써 볼 수 있나요?</h3>
-    <p>네. 집안일 10개와 최근 8주 기록까지는 계속 무료로 쓸 수 있어요. 더 필요할 때 결제하면 돼요.</p>
-    <h3>구독은 어디서 해지하나요?</h3>
-    <p>App&nbsp;Store나 Google&nbsp;Play의 구독 관리에서 해지해요. 앱을 지우거나 계정을 삭제해도 구독은 해지되지 않아요.</p>
-    <h3>구독이 끝나면 기록이 지워지나요?</h3>
-    <p>아니요. 무료로 돌아가도 기록은 남아요. 8주가 지난 기록은 가려졌다가 다시 구독하면 바로 보여요.</p>
+  <section class="ask" aria-labelledby="ask">
+    <h2 id="ask">찾는 답이 없나요?</h2>
+    <p>메일로 보내 주시면 확인하는 대로&nbsp;답변드릴게요.</p>
+    <a class="button" href="mailto:saijoge@dailytools.page">메일로 문의하기</a>
+    <p class="address">saijoge@dailytools.page</p>
   </section>
-
-  <section id="s2">
-    <h2>같이 쓰기와 기록</h2>
-    <h3>연결을 끊으면 기록은 어떻게 되나요?</h3>
-    <p>지난 기록은 남은 사람에게 그대로 있어요. 연결을 끊은 사람은 닉네임과 색만 가지고 혼자 처음부터 시작해요. 내가 결제했다면 남은 사람은 무료로 돌아가요.</p>
-    <h3>휴대폰을 바꾸면 이어서 쓸 수 있나요?</h3>
-    <p>Apple이나 Google 계정을 연결해 두면 새 휴대폰에서도 쓰던 그대로 이어서 써요. Android에서는 Google 계정으로만 이어서 써요. 연결한 계정은 로그인에만 써요.</p>
-    <h3>날짜는 언제 바뀌나요?</h3>
-    <p>밤 12시에 바뀌어요. 자정을 넘겨 끝낸 일은 다음 날 기록에 들어가요.</p>
-    <h3>집안일을 지우면 끝낸 기록도 지워지나요?</h3>
-    <p>아니요. 목록에서만 빠지고 지금까지 끝낸 기록은 주간 리포트에 남아요.</p>
-  </section>
-
-  <section id="s3">
-    <h2>약관과 처리방침</h2>
-    <ul>
-      <li><a href="terms.html">이용약관</a></li>
-      <li><a href="privacy.html">개인정보 처리방침</a></li>
-    </ul>
-  </section>
-
-  <footer>문의 <a href="mailto:saijoge@dailytools.page">saijoge@dailytools.page</a></footer>
-  </article>
 </main>
-<script>
-  // 목차에서 조항을 고르거나 화면이 넓어지면 서랍을 닫는다
-  const menu = document.getElementById("menu");
-  const close = () => menu.matches(":popover-open") && menu.hidePopover();
-  if (menu.hidePopover) {
-    menu.addEventListener("click", (e) => e.target.closest("a") && close());
-    matchMedia("(min-width: 960px)").addEventListener("change", close);
-  }
-</script>
 </body>
 </html>
