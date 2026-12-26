@@ -1,0 +1,143 @@
+/* 이용약관과 개인정보 처리방침이 함께 쓰는 문서 모양 */
+:root {
+  color-scheme: light dark;
+  --paper: #fbf4e8; --tint: #f3eadb; --line: #e6dac8; --line-strong: #928273;
+  --ink: #2b211c; --muted: #75675b; --tomato: #d2401f; --teal: #177e72;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1c1613; --tint: #2a221d; --line: #40352d; --line-strong: #85766a;
+    --ink: #f6ece0; --muted: #b9aa9c; --tomato: #e35e40; --teal: #1c998b;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 16px/1.75 "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  word-break: keep-all; overflow-wrap: break-word; -webkit-text-size-adjust: 100%;
+}
+a { color: inherit; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+a:hover { text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+
+/* 위쪽: 앱 이름과 두 문서를 오가는 탭 */
+.top { border-bottom: 1px solid var(--line); }
+.top > div, .page { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+.top > div { display: flex; align-items: center; column-gap: 24px; }
+.home { display: flex; align-items: center; gap: 8px; min-height: 56px; margin-right: auto; font-weight: 700; text-decoration: none; }
+.home svg { width: 24px; height: 24px; fill: none; stroke-width: 12; stroke-linecap: round; }
+.home path:first-child { stroke: var(--tomato); }
+.home path:last-child { stroke: var(--teal); }
+.tabs { display: flex; gap: 20px; }
+.tabs a { white-space: nowrap; display: flex; align-items: center; height: 56px; margin-bottom: -1px; border-bottom: 2px solid transparent; color: var(--muted); font-size: 15px; text-decoration: none; }
+.tabs a:hover { color: var(--ink); }
+.tabs a[aria-current] { border-color: var(--ink); color: var(--ink); font-weight: 700; }
+
+.menu, .close { display: none; width: 44px; height: 44px; padding: 10px; border: 0; background: none; color: inherit; cursor: pointer; }
+.menu svg, .close svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+button:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; border-radius: 8px; }
+
+/* 제목과 문서 정보 */
+.page { padding-top: 48px; padding-bottom: 96px; }
+h1 { margin: 0 0 20px; font-size: 32px; line-height: 1.3; letter-spacing: -0.02em; }
+.info { display: grid; grid-template-columns: max-content 1fr; gap: 2px 20px; margin: 0; font-size: 15px; }
+.info dt { color: var(--muted); }
+.info dd { margin: 0; }
+
+/* 목차. popover의 기본 모양을 지워 두고, 좁은 화면에서만 서랍으로 쓴다 */
+.toc { display: block; position: static; inset: auto; width: auto; height: auto; overflow: visible; background: none; color: inherit; border: 0; margin: 32px 0 40px; padding: 20px 0; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+.toc h2 { margin: 0 0 6px; font-size: 15px; line-height: 1.6; }
+.toc ol { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 16px; font-size: 15px; line-height: 1.5; scroll-target-group: auto; }
+.toc li { break-inside: avoid; }
+.toc a { display: block; padding: 7px 0; color: var(--muted); text-decoration: none; }
+.toc a:hover { color: var(--ink); text-decoration: underline; }
+.toc a:target-current { color: var(--ink); font-weight: 700; }
+
+/* 본문 */
+.doc p, .doc li, td { text-wrap: pretty; }
+.doc p { margin: 0 0 14px; }
+.doc section { margin-top: 56px; scroll-margin-top: 24px; }
+.doc section:first-child { margin-top: 0; }
+.doc section > h2 { margin: 0 0 16px; font-size: 21px; line-height: 1.4; letter-spacing: -0.01em; }
+.doc h3 { margin: 32px 0 10px; font-size: 16px; line-height: 1.5; }
+.doc ul, .doc ol { margin: 0 0 14px; padding-left: 22px; }
+.doc li { margin-bottom: 8px; padding-left: 2px; }
+.doc li::marker { color: var(--muted); }
+@counter-style clause { system: fixed; symbols: "①" "②" "③" "④" "⑤" "⑥" "⑦" "⑧" "⑨"; suffix: " "; }
+.doc ol { list-style: clause; }
+
+/* 표 */
+table { width: 100%; margin: 0 0 20px; border-collapse: collapse; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); font-size: 15px; line-height: 1.6; }
+th, td { padding: 11px 14px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { font-weight: 600; }
+td:first-child, th:first-child { padding-left: 12px; }
+thead th, .group th { background: var(--tint); }
+tbody th { width: 20%; }
+.stack td:last-child { width: 36%; }
+.pairs tbody th { width: 96px; font-weight: 400; color: var(--muted); }
+.pairs .group th { width: auto; font-weight: 700; color: var(--ink); }
+.group span { display: block; font-weight: 400; color: var(--muted); }
+
+footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+
+/* 휴대폰: 세 칸 표는 한 줄씩 쌓고, 칸 이름을 값 앞에 붙인다 */
+@media (max-width: 599px) {
+  .tabs { gap: 16px; }
+  .page { padding-top: 36px; }
+  h1 { font-size: 28px; }
+  .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .stack, .stack tbody, .stack tr, .stack th, .stack td, .stack td:last-child { display: block; width: auto; }
+  .stack tr { padding: 14px 0; border-top: 1px solid var(--line); }
+  .stack tr:first-child { border-top: 0; }
+  .stack th, .stack td { padding: 0; border: 0; }
+  .stack tbody th { width: auto; margin-bottom: 4px; padding: 0; font-weight: 700; }
+  .stack td, .stack td:last-child { display: grid; grid-template-columns: 72px 1fr; }
+  .stack td::before { content: attr(data-label); color: var(--muted); }
+}
+
+/* 좁은 화면: 위쪽을 붙여 두고, 메뉴 버튼을 누르면 목차가 왼쪽에서 나온다 */
+@supports selector(:popover-open) {
+  @media (max-width: 959px) {
+    .top { position: sticky; top: 0; z-index: 1; background: var(--paper); }
+    .top > div { column-gap: 4px; }
+    .menu, .close { display: block; margin-left: -10px; }
+    .doc section { scroll-margin-top: 80px; }
+    .doc { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--line-strong); }
+    .toc {
+      position: fixed; inset: 0 auto 0 0; width: min(300px, 84vw); height: 100dvh; max-height: none; margin: 0; padding: 6px 20px 32px;
+      overflow-y: auto; overscroll-behavior: contain; border: 0; background: var(--paper);
+      transform: translateX(-100%); transition: transform .24s ease-out, display .24s allow-discrete, overlay .24s allow-discrete;
+    }
+    .toc:not(:popover-open) { display: none; }
+    .toc:popover-open { transform: none; }
+    @starting-style { .toc:popover-open { transform: translateX(-100%); } }
+    .toc::backdrop { background: rgb(0 0 0 / .4); }
+    .toc h2 { margin: 12px 0 4px; font-size: 18px; }
+    .toc ol { columns: 1; font-size: 16px; }
+    .toc a { padding: 10px 0; }
+    html:has(.toc:popover-open) { overflow: hidden; }
+  }
+  @media (max-width: 349px) { .home span { display: none; } }
+}
+
+/* 넓은 화면: 목차를 왼쪽에 붙여 두고 읽는 자리를 보여 준다 */
+@media (min-width: 960px) {
+  .page { display: grid; grid-template-columns: 220px minmax(0, 700px); column-gap: 80px; align-items: start; padding-top: 64px; }
+  .head, .doc { grid-column: 2; }
+  .toc { grid-column: 1; grid-row: 1 / span 2; position: sticky; top: 32px; margin: 0; padding: 0; border: 0; }
+  .toc ol { columns: 1; }
+  .doc { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--line-strong); }
+  h1 { font-size: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .toc { transition: none !important; } }
+
+@media print {
+  :root { --paper: #fff; --tint: #f4f4f4; --line: #ccc; --line-strong: #888; --ink: #000; --muted: #444; }
+  .top, .toc, footer { display: none !important; }
+  .page { display: block; max-width: none; padding: 0; }
+  body { font-size: 11pt; }
+  h2, h3 { break-after: avoid; }
+  tr, li { break-inside: avoid; }
+}
