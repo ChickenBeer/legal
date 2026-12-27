@@ -11,6 +11,7 @@
   .help .lead { margin: 0; color: var(--muted); }
 
   /* 질문: 앱의 「자주 묻는 질문」 화면과 같은 카드. 한 번에 하나만 펼친다 */
+  details p + p { margin-top: -10px; }
   .help h2 { margin: 32px 0 12px; font-size: 15px; font-weight: 600; line-height: 1.5; color: var(--muted); }
   .card { padding: 0 20px; border-radius: 20px; background: var(--card); interpolate-size: allow-keywords; }
   details + details { border-top: 1px solid var(--line); }
@@ -41,6 +42,7 @@
     .faq { grid-column: 2; grid-row: 1 / span 2; }
     .faq section:first-child h2 { margin-top: 8px; }
     .help .ask { grid-column: 1; margin-top: 40px; }
+    .biz-info { grid-column: 2; }
     .button { display: inline-flex; }
     .ask .address { text-align: left; }
   }
@@ -82,6 +84,10 @@
           <summary><h3>구독이 끝나면 기록이&nbsp;지워지나요?</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
           <p>아니요. 무료로 돌아가도 기록은 남아요. 8주가 지난 기록은 가려졌다가 다시 구독하면 바로 보여요.</p>
         </details>
+        <details name="faq">
+          <summary><h3>환불은 어떻게&nbsp;받나요?</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p>App&nbsp;Store에서 결제했으면 <a href="https://reportaproblem.apple.com">Apple</a>에 요청해 주세요. Google&nbsp;Play에서 결제했으면 Google&nbsp;Play나 아래 메일로 요청해 주세요. 환불받을 수 있는 때는 <a href="terms.html#s5">이용약관 제5조</a>에&nbsp;있어요.</p>
+        </details>
       </div>
     </section>
     <section aria-labelledby="g2">
@@ -105,6 +111,19 @@
         </details>
       </div>
     </section>
+    <section aria-labelledby="g3">
+      <h2 id="g3">계정</h2>
+      <div class="card">
+        <details name="faq" id="delete">
+          <summary><h3>계정은 어떻게&nbsp;삭제하나요?</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p>앱의 우리 탭에서 「도움말과 계정」을 열고 「계정&nbsp;삭제」를 눌러 주세요.</p>
+          <p>앱을 이미 지웠다면 <a href="mailto:saijoge@dailytools.page">saijoge@dailytools.page</a>로 「계정 삭제」라고 보내 주세요. 연결해 둔 Apple·Google 계정의 이메일을 적어 주세요. 연결한 계정이 없으면 내 닉네임과 상대의 닉네임을 적어 주세요. 본인이 맞는지 확인하고 10일 안에 답해&nbsp;드려요.</p>
+          <p><strong>지워져요:</strong> 계정, 닉네임, 프로필 사진, 로그인 정보. 지금 혼자 쓰고 있다면 집안일 기록도 지워요.</p>
+          <p><strong>남아요:</strong> 상대와 같이 쓴 지난 기록과 내 색은 상대에게 남고, 이름은 「떠난 사람」으로 바뀌어요. 구매 기록은 법에 따라 5년, 신고된 닉네임과 사진, 집안일 이름은 신고한 날부터 3개월 동안 보관해요.</p>
+          <p>구독은 계정을 삭제해도 해지되지 않아요. 스토어에서 따로 해지해&nbsp;주세요.</p>
+        </details>
+      </div>
+    </section>
   </div>
 
   <section class="ask" aria-labelledby="ask">
@@ -113,6 +132,24 @@
     <a class="button" href="mailto:saijoge@dailytools.page">메일로 문의하기</a>
     <p class="address">saijoge@dailytools.page</p>
   </section>
+
+  <section class="biz-info" aria-labelledby="biz">
+    <h2 id="biz">사업자 정보</h2>
+    <table class="pairs biz">
+      <tbody>
+        <tr><th scope="row">상호</th><td>데일리툴즈</td></tr>
+        <tr><th scope="row">대표</th><td>김학준</td></tr>
+        <tr><th scope="row">사업자등록번호</th><td>540-04-03707</td></tr>
+        <tr><th scope="row">이메일</th><td><a href="mailto:saijoge@dailytools.page">saijoge@dailytools.page</a></td></tr>
+      </tbody>
+    </table>
+  </section>
 </main>
+<script>
+  // 「…/saijoge/#delete」로 오면 그 답을 펼쳐 둔다
+  const open = () => { const it = location.hash && document.querySelector(location.hash); if (it?.matches("details")) it.open = true; };
+  addEventListener("hashchange", open);
+  open();
+</script>
 </body>
 </html>
